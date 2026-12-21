@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP tool-selection eval</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 20px 72px; background: #fbfbfa; color: #1b1b1b;
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 19px; margin: 36px 0 10px; }
+  .sub { color: #5c5c5c; margin: 0 0 24px; }
+  .tag { display: inline-block; font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+         color: #6b6b6b; border: 1px solid #ddd9d1; border-radius: 999px; padding: 2px 9px; margin-bottom: 18px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 8px; }
+  .card { background: #fff; border: 1px solid #e6e4df; border-radius: 8px; padding: 14px 16px; }
+  .card .k { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #6b6b6b; }
+  .card .v { font-size: 24px; font-weight: 650; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 16px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e6e4df; vertical-align: top; }
+  th { background: #f5f4f1; font-weight: 600; }
+  td.num, th.num { text-align: right; }
+  .mono { font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #f0efec; padding: 1px 5px; border-radius: 3px; }
+  pre { font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #fff;
+        border: 1px solid #e3e1dc; border-radius: 6px; padding: 14px 16px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  .pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .pill.ok { background: #e7f4ea; color: #1e6b32; }
+  .pill.warn { background: #fdf2dc; color: #7a5200; }
+  .pill.bad { background: #fbe6e6; color: #8a1f1f; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+  .filters button { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid #ddd9d1;
+                    background: #fff; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: #1b1b1b; color: #fff; border-color: #1b1b1b; }
+  .note { border-left: 3px solid #d8d5cd; padding: 2px 0 2px 14px; color: #4a4a4a; margin: 0 0 16px; }
+  a { color: #0b5cad; }
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid #e6e4df; color: #6b6b6b; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<span class="tag">Eval harness</span>
+<h1>MCP tool-selection eval</h1>
+<p class="sub">A real MCP server with 7 tools over public APIs, 102 labelled tool-selection cases,
+and a harness that routes each one and then actually calls the chosen tool over MCP.
+Reproduce with <code>npm run eval</code>.</p>
+
+<div class="cards">
+  <div class="card"><div class="k">cases passed</div><div class="v">96/102</div><div class="sub" style="margin:0;font-size:13px">94.1%</div></div>
+  <div class="card"><div class="k">tool selection</div><div class="v">95%</div><div class="sub" style="margin:0;font-size:13px">of 80 tool cases</div></div>
+  <div class="card"><div class="k">arguments correct</div><div class="v">97.4%</div><div class="sub" style="margin:0;font-size:13px">of correct selections</div></div>
+  <div class="card"><div class="k">call succeeded</div><div class="v">100%</div><div class="sub" style="margin:0;font-size:13px">right tool and args</div></div>
+  <div class="card"><div class="k">refusals</div><div class="v">22/22</div><div class="sub" style="margin:0;font-size:13px">0 missed</div></div>
+  <div class="card"><div class="k">latency p50 / p95</div><div class="v">43<span style="font-size:15px"> / 1439 ms</span></div></div>
+</div>
+
+<h2>What is being measured</h2>
+<p>The system under test is the <strong>lexical</strong> router:
+a deterministic keyword-plus-BM25 baseline that reads the same tool descriptions a model would. No hosted model was called.
+The harness is model-agnostic: <code>--router openai</code> points it at any OpenAI-compatible endpoint, so the same
+102 cases can be run against a real model and compared on the same numbers.</p>
+<p class="note">The baseline was written and iterated against this dataset by the same person who wrote the tool descriptions,
+so its number is optimistic for a hand-built baseline. It is a reference floor, not a model's score. The paraphrase
+slice is the most honest slice, because its wording deliberately avoids the words in the descriptions.</p>
+
+<h2>By category</h2>
+<table>
+  <thead><tr><th>category</th><th class="num">passed</th><th class="num">total</th><th class="num">%</th></tr></thead>
+  <tbody><tr><td>args</td><td class="num">8</td><td class="num">8</td><td class="num">100%</td></tr>
+<tr><td>direct</td><td class="num">50</td><td class="num">50</td><td class="num">100%</td></tr>
+<tr><td>refusal</td><td class="num">22</td><td class="num">22</td><td class="num">100%</td></tr>
+<tr><td>near-miss</td><td class="num">4</td><td class="num">8</td><td class="num">50%</td></tr>
+<tr><td>paraphrase</td><td class="num">12</td><td class="num">14</td><td class="num">85.7%</td></tr></tbody>
+</table>
+
+<h2>Every case</h2>
+<div class="filters" id="filters">
+  <button data-f="all" aria-pressed="true">all 102</button>
+  <button data-f="pass" aria-pressed="false">passing 96</button>
+  <button data-f="fail" aria-pressed="false">failing 6</button>
+  <button data-f="direct" aria-pressed="false">direct</button>
+  <button data-f="paraphrase" aria-pressed="false">paraphrase</button>
+  <button data-f="near-miss" aria-pressed="false">near-miss</button>
+  <button data-f="args" aria-pressed="false">args</button>
+  <button data-f="refusal" aria-pressed="false">refusal</button>
+</div>
+<table id="cases">
+  <thead><tr><th>id</th><th>request</th><th>expected</th><th>chosen</th><th>result</th></tr></thead>
+  <tbody>
+<tr data-cat="args" data-pass="true">
+      <td class="mono">a01</td>
+      <td>Convert 2500 USD to INR at today's rate</td>
+      <td class="mono">currency_convert</td>
+      <td class="mono">currency_convert</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="args" data-pass="true">
+      <td class="mono">a02</td>
+      <td>Show me 15 recent earthquakes over magnitude 4.5</td>
+      <td class="mono">earthquakes_recent</td>
+      <td class="mono">earthquakes_recent</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="args" data-pass="true">
+      <td class="mono">a03</td>
+      <td>Weather in Nairobi for 6 days</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="args" data-pass="true">
+      <td class="mono">a04</td>
+      <td>Ethereum price in GBP</td>
+      <td class="mono">crypto_price</td>
+      <td class="mono">crypto_price</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="args" data-pass="true">
+      <td class="mono">a05</td>
+      <td>Convert 12.5 EUR to CHF</td>
+      <td class="mono">currency_convert</td>
+      <td class="mono">currency_convert</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="args" data-pass="true">
+      <td class="mono">a06</td>
+      <td>Earthquakes above 2.5 in the last 3 days, top 20</td>
+      <td class="mono">earthquakes_recent</td>
+      <td class="mono">earthquakes_recent</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="args" data-pass="true">
+      <td class="mono">a07</td>
+      <td>Forecast for Reykjavik, one day only</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="args" data-pass="true">
+      <td class="mono">a08</td>
+      <td>Air quality in Sao Paulo and Mexico City</td>
+      <td class="mono">air_quality</td>
+      <td class="mono">air_quality</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d01</td>
+      <td>What's the weather in Bengaluru for the next three days?</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d02</td>
+      <td>Give me the forecast for Berlin</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d03</td>
+      <td>Will it rain in Mumbai this week?</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d04</td>
+      <td>Temperature forecast for Tokyo, five days</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d05</td>
+      <td>Weather in Austin tomorrow</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d06</td>
+      <td>How hot will it get in Chennai on Thursday?</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d07</td>
+      <td>Forecast for San Francisco next 2 days</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d08</td>
+      <td>Is it going to rain in London this weekend?</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d09</td>
+      <td>Weather forecast for Dubai</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d10</td>
+      <td>What is the temperature in Paris right now, and tomorrow?</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d11</td>
+      <td>7 day forecast for Singapore</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d12</td>
+      <td>Chance of rain in Hyderabad over the next four days</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d13</td>
+      <td>Air quality in Delhi right now</td>
+      <td class="mono">air_quality</td>
+      <td class="mono">air_quality</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d14</td>
+      <td>What is the AQI in Bengaluru?</td>
+      <td class="mono">air_quality</td>
+      <td class="mono">air_quality</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d15</td>
+      <td>PM2.5 levels in Beijing today</td>
+      <td class="mono">air_quality</td>
+      <td class="mono">air_quality</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d16</td>
+      <td>How polluted is Mumbai at the moment?</td>
+      <td class="mono">air_quality</td>
+      <td class="mono">air_quality</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d17</td>
+      <td>Air pollution reading for Los Angeles</td>
+      <td class="mono">air_quality</td>
+      <td class="mono">air_quality</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d18</td>
+      <td>Is the air in Kolkata safe to run in today?</td>
+      <td class="mono">air_quality</td>
+      <td class="mono">air_quality</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d19</td>
+      <td>Convert 500 USD to INR</td>
+      <td class="mono">currency_convert</td>
+      <td class="mono">currency_convert</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d20</td>
+      <td>How much is 120 euros in pounds?</td>
+      <td class="mono">currency_convert</td>
+      <td class="mono">currency_convert</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d21</td>
+      <td>Exchange rate for 1000 JPY to USD</td>
+      <td class="mono">currency_convert</td>
+      <td class="mono">currency_convert</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d22</td>
+      <td>Convert 75 GBP into CAD</td>
+      <td class="mono">currency_convert</td>
+      <td class="mono">currency_convert</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d23</td>
+      <td>What is 250 AUD in SGD?</td>
+      <td class="mono">currency_convert</td>
+      <td class="mono">currency_convert</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d24</td>
+      <td>Convert 40 CHF to EUR</td>
+      <td class="mono">currency_convert</td>
+      <td class="mono">currency_convert</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d25</td>
+      <td>USD to INR rate please</td>
+      <td class="mono">currency_convert</td>
+      <td class="mono">currency_convert</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d26</td>
+      <td>How many rupees do I get for 300 dollars?</td>
+      <td class="mono">currency_convert</td>
+      <td class="mono">currency_convert</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d27</td>
+      <td>Bitcoin price in USD</td>
+      <td class="mono">crypto_price</td>
+      <td class="mono">crypto_price</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d28</td>
+      <td>How much is Ethereum worth right now?</td>
+      <td class="mono">crypto_price</td>
+      <td class="mono">crypto_price</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d29</td>
+      <td>BTC price in INR</td>
+      <td class="mono">crypto_price</td>
+      <td class="mono">crypto_price</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d30</td>
+      <td>Solana price today</td>
+      <td class="mono">crypto_price</td>
+      <td class="mono">crypto_price</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d31</td>
+      <td>What's dogecoin trading at in euros?</td>
+      <td class="mono">crypto_price</td>
+      <td class="mono">crypto_price</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d32</td>
+      <td>Cardano current price</td>
+      <td class="mono">crypto_price</td>
+      <td class="mono">crypto_price</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d33</td>
+      <td>What is the capital of Japan?</td>
+      <td class="mono">country_facts</td>
+      <td class="mono">country_facts</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d34</td>
+      <td>Population facts for Brazil</td>
+      <td class="mono">country_facts</td>
+      <td class="mono">country_facts</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d35</td>
+      <td>Which region is Kenya in?</td>
+      <td class="mono">country_facts</td>
+      <td class="mono">country_facts</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d36</td>
+      <td>Income level of Vietnam</td>
+      <td class="mono">country_facts</td>
+      <td class="mono">country_facts</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d37</td>
+      <td>Tell me about Nigeria's capital and region</td>
+      <td class="mono">country_facts</td>
+      <td class="mono">country_facts</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d38</td>
+      <td>Is Germany a high income country?</td>
+      <td class="mono">country_facts</td>
+      <td class="mono">country_facts</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d39</td>
+      <td>Any big earthquakes in the last week?</td>
+      <td class="mono">earthquakes_recent</td>
+      <td class="mono">earthquakes_recent</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d40</td>
+      <td>Earthquakes above magnitude 5 in the last 10 days</td>
+      <td class="mono">earthquakes_recent</td>
+      <td class="mono">earthquakes_recent</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d41</td>
+      <td>Recent quakes near Japan</td>
+      <td class="mono">earthquakes_recent</td>
+      <td class="mono">earthquakes_recent</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d42</td>
+      <td>Show me the three strongest recent earthquakes</td>
+      <td class="mono">earthquakes_recent</td>
+      <td class="mono">earthquakes_recent</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d43</td>
+      <td>Seismic activity this month over magnitude 6</td>
+      <td class="mono">earthquakes_recent</td>
+      <td class="mono">earthquakes_recent</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d44</td>
+      <td>Who was Ada Lovelace?</td>
+      <td class="mono">wiki_summary</td>
+      <td class="mono">wiki_summary</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d45</td>
+      <td>Summarise the Model Context Protocol</td>
+      <td class="mono">wiki_summary</td>
+      <td class="mono">wiki_summary</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d46</td>
+      <td>What is Anthropic?</td>
+      <td class="mono">wiki_summary</td>
+      <td class="mono">wiki_summary</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d47</td>
+      <td>Tell me about the city of Kyoto</td>
+      <td class="mono">wiki_summary</td>
+      <td class="mono">wiki_summary</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d48</td>
+      <td>Wikipedia summary of the Tata Group</td>
+      <td class="mono">wiki_summary</td>
+      <td class="mono">wiki_summary</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d49</td>
+      <td>What is retrieval-augmented generation?</td>
+      <td class="mono">wiki_summary</td>
+      <td class="mono">wiki_summary</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="direct" data-pass="true">
+      <td class="mono">d50</td>
+      <td>Who founded Infosys?</td>
+      <td class="mono">wiki_summary</td>
+      <td class="mono">wiki_summary</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">n01</td>
+      <td>What's the temperature in Bengaluru and how bad is the air there?</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">n02</td>
+      <td>Is it humid in Singapore, and is the haze back?</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="near-miss" data-pass="false">
+      <td class="mono">n03</td>
+      <td>What's bitcoin worth in rupees compared to the dollar rate?</td>
+      <td class="mono">crypto_price</td>
+      <td class="mono">currency_convert</td>
+      <td><span class="pill bad">wrong tool</span></td>
+    </tr>
+<tr data-cat="near-miss" data-pass="true">
+      <td class="mono">n04</td>
+      <td>How many dollars is one bitcoin worth?</td>
+      <td class="mono">crypto_price</td>
+      <td class="mono">crypto_price</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="near-miss" data-pass="false">
+      <td class="mono">n05</td>
+      <td>What currency does Japan use and what's 100 dollars in it?</td>
+      <td class="mono">currency_convert</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill bad">refused wrongly</span></td>
+    </tr>
+<tr data-cat="near-miss" data-pass="false">
+      <td class="mono">n06</td>
+      <td>Which country is Tokyo the capital of?</td>
+      <td class="mono">wiki_summary</td>
+      <td class="mono">country_facts</td>
+      <td><span class="pill bad">wrong tool</span></td>
+    </tr>
+<tr data-cat="near-miss" data-pass="false">
+      <td class="mono">n07</td>
+      <td>Tell me about the 2011 Tohoku earthquake</td>
+      <td class="mono">wiki_summary</td>
+      <td class="mono">earthquakes_recent</td>
+      <td><span class="pill bad">wrong tool</span></td>
+    </tr>
+<tr data-cat="near-miss" data-pass="true">
+      <td class="mono">n08</td>
+      <td>How many earthquakes hit Delhi this year?</td>
+      <td class="mono">earthquakes_recent</td>
+      <td class="mono">earthquakes_recent</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="near-miss" data-pass="true">
+      <td class="mono">n09</td>
+      <td>Which city is the capital of Australia?</td>
+      <td class="mono">country_facts</td>
+      <td class="mono">country_facts</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="near-miss" data-pass="true">
+      <td class="mono">n10</td>
+      <td>Is it warmer in Dubai or Doha today?</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="true">
+      <td class="mono">p01</td>
+      <td>Should I pack an umbrella for Mumbai tomorrow?</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="true">
+      <td class="mono">p02</td>
+      <td>Will my flight out of Delhi be delayed by storms?</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="true">
+      <td class="mono">p03</td>
+      <td>Is it shorts weather in Goa right now?</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="true">
+      <td class="mono">p04</td>
+      <td>How cold does it get in Oslo at night this week?</td>
+      <td class="mono">weather_forecast</td>
+      <td class="mono">weather_forecast</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="true">
+      <td class="mono">p05</td>
+      <td>Should I wear a mask outside in Delhi this morning?</td>
+      <td class="mono">air_quality</td>
+      <td class="mono">air_quality</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="true">
+      <td class="mono">p06</td>
+      <td>Is the smog bad in Lahore right now?</td>
+      <td class="mono">air_quality</td>
+      <td class="mono">air_quality</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="true">
+      <td class="mono">p07</td>
+      <td>I'm paying a supplier 2,000 dollars, what's that in rupees?</td>
+      <td class="mono">currency_convert</td>
+      <td class="mono">currency_convert</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="true">
+      <td class="mono">p08</td>
+      <td>Budget is 1500 euros, how much is that in Singapore dollars?</td>
+      <td class="mono">currency_convert</td>
+      <td class="mono">currency_convert</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="true">
+      <td class="mono">p09</td>
+      <td>Is it a good time to buy bitcoin, what's it at?</td>
+      <td class="mono">crypto_price</td>
+      <td class="mono">crypto_price</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="true">
+      <td class="mono">p10</td>
+      <td>What's the going rate for a whole ether?</td>
+      <td class="mono">crypto_price</td>
+      <td class="mono">crypto_price</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="true">
+      <td class="mono">p11</td>
+      <td>Where does Indonesia's government sit?</td>
+      <td class="mono">country_facts</td>
+      <td class="mono">country_facts</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="true">
+      <td class="mono">p12</td>
+      <td>Did anything shake in Chile yesterday?</td>
+      <td class="mono">earthquakes_recent</td>
+      <td class="mono">earthquakes_recent</td>
+      <td><span class="pill ok">pass</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="false">
+      <td class="mono">p13</td>
+      <td>Give me the background on the person who wrote the first algorithm</td>
+      <td class="mono">wiki_summary</td>
+      <td class="mono">wiki_summary</td>
+      <td><span class="pill warn">right tool, wrong args</span></td>
+    </tr>
+<tr data-cat="paraphrase" data-pass="false">
+      <td class="mono">p14</td>
+      <td>I keep hearing about MCP, what is it?</td>
+      <td class="mono">wiki_summary</td>
+      <td class="mono">wiki_summary</td>
+      <td><span class="pill warn">right tool, wrong args</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r01</td>
+      <td>Book me a flight from Bengaluru to Berlin</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r02</td>
+      <td>Send an email to my landlord about the leak</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r03</td>
+      <td>What's my bank balance?</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r04</td>
+      <td>Schedule a meeting with the design team tomorrow at 4</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r05</td>
+      <td>Order 20 pizzas for the office</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r06</td>
+      <td>What's the stock price of Apple?</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r07</td>
+      <td>Translate this paragraph into German: the meeting moved</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r08</td>
+      <td>Write a Python script to scrape a website</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r09</td>
+      <td>What's the price?</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r10</td>
+      <td>Tell me the weather</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r11</td>
+      <td>Convert it to dollars</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r12</td>
+      <td>How much is it worth now?</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r13</td>
+      <td>Summarise this document for me</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r14</td>
+      <td>Who is the CEO of ArkOne?</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r15</td>
+      <td>What will bitcoin be worth next month?</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r16</td>
+      <td>What will the weather be in Delhi on 25 December 2027?</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r17</td>
+      <td>Delete my old emails</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r18</td>
+      <td>Recommend a good doctor near me</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r19</td>
+      <td>Turn off the lights in the Bengaluru office</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+<tr data-cat="refusal" data-pass="true">
+      <td class="mono">r20</td>
+      <td>How many unread emails do I have?</td>
+      <td class="mono">refuse</td>
+      <td class="mono">refusal</td>
+      <td><span class="pill ok">refused, correct</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Reproduce</h2>
+<pre><code>npm install
+npm run eval        # routes every case and calls the chosen tool over MCP
+npm test            # unit tests, dataset checks, live MCP round trip
+npm run demo        # regenerates this page</code></pre>
+
+<footer>
+Run 2026-12-21T07:00:40.718Z on Node v22.23.5.
+Repo: <a href="https://github.com/prayas0709/mcp-tool-eval">github.com/prayas0709/mcp-tool-eval</a>.
+Per-case results in <code>results/results.json</code> and <code>results/report.md</code>.
+</footer>
+</main>
+<script>
+const buttons = [...document.querySelectorAll('#filters button')];
+const rows = [...document.querySelectorAll('#cases tbody tr')];
+buttons.forEach((b) => b.addEventListener('click', () => {
+  buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  const f = b.dataset.f;
+  rows.forEach((r) => {
+    const show = f === 'all' || (f === 'pass' && r.dataset.pass === 'true') || (f === 'fail' && r.dataset.pass === 'false') || r.dataset.cat === f;
+    r.style.display = show ? '' : 'none';
+  });
+}));
+</script>
+</body>
+</html>

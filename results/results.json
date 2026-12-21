@@ -1,0 +1,2195 @@
+{
+  "router": "lexical",
+  "model": null,
+  "started_at": "2026-12-21T07:00:40.718Z",
+  "finished_at": "2026-12-21T07:00:45.819Z",
+  "node": "v22.23.5",
+  "tools": [
+    "weather_forecast",
+    "air_quality",
+    "currency_convert",
+    "crypto_price",
+    "country_facts",
+    "earthquakes_recent",
+    "wiki_summary"
+  ],
+  "summary": {
+    "cases": 102,
+    "passed": 96,
+    "accuracy_pct": 94.1,
+    "tool_cases": 80,
+    "tool_selection_pct": 95,
+    "args_pct": 97.4,
+    "execution_pct": 100,
+    "wrong_tool": 3,
+    "false_refusals": 1,
+    "refusal_cases": 22,
+    "correct_refusals": 22,
+    "missed_refusals": 0,
+    "latency_ms": {
+      "p50": 43,
+      "p95": 1439
+    },
+    "by_category": {
+      "args": {
+        "total": 8,
+        "pass": 8,
+        "pct": 100
+      },
+      "direct": {
+        "total": 50,
+        "pass": 50,
+        "pct": 100
+      },
+      "refusal": {
+        "total": 22,
+        "pass": 22,
+        "pct": 100
+      },
+      "near-miss": {
+        "total": 8,
+        "pass": 4,
+        "pct": 50
+      },
+      "paraphrase": {
+        "total": 14,
+        "pass": 12,
+        "pct": 85.7
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "a01",
+      "category": "args",
+      "request": "Convert 2500 USD to INR at today's rate",
+      "expected": "currency_convert",
+      "expected_args": {
+        "amount": 2500,
+        "from": "USD",
+        "to": "INR"
+      },
+      "chosen": "currency_convert",
+      "chosen_args": {
+        "amount": 2500,
+        "from": "USD",
+        "to": "INR"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 136,
+      "error": null,
+      "preview": "{\"amount\":2500,\"from\":\"USD\",\"to\":\"INR\",\"rate\":92.3144,\"converted\":230786,\"date\":\"2026-12-18\"}"
+    },
+    {
+      "id": "a02",
+      "category": "args",
+      "request": "Show me 15 recent earthquakes over magnitude 4.5",
+      "expected": "earthquakes_recent",
+      "expected_args": {
+        "min_magnitude": 4.5,
+        "limit": 15
+      },
+      "chosen": "earthquakes_recent",
+      "chosen_args": {
+        "min_magnitude": 4.5,
+        "limit": 15
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 107,
+      "error": null,
+      "preview": "{\"window_days\":7,\"min_magnitude\":4.5,\"count\":15,\"events\":[{\"magnitude\":4.5,\"place\":\"85 km SSW of Finschhafen, Papua New Guinea\",\"time\":\"2026-12-21T04:11:00.728Z\"},{\"magnitude\":4.9,\"place\":\"132 km NW of Neiafu, Tonga\",\"ti"
+    },
+    {
+      "id": "a03",
+      "category": "args",
+      "request": "Weather in Nairobi for 6 days",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Nairobi",
+        "days": 6
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Nairobi",
+        "days": 6
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 844,
+      "error": null,
+      "preview": "{\"location\":\"Nairobi\",\"country\":\"KE\",\"days\":6,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":26.3,\"min_c\":15.9,\"rain_chance_pct\":71},{\"date\":\"2026-12-22\",\"max_c\":26.8,\"min_c\":15.8,\"rain_chance_pct\":51},{\"date\":\"2026-12-23\",\"max_c"
+    },
+    {
+      "id": "a04",
+      "category": "args",
+      "request": "Ethereum price in GBP",
+      "expected": "crypto_price",
+      "expected_args": {
+        "coin": "ethereum",
+        "currency": "gbp"
+      },
+      "chosen": "crypto_price",
+      "chosen_args": {
+        "coin": "ethereum",
+        "currency": "gbp"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 549,
+      "error": null,
+      "preview": "{\"coin\":\"ethereum\",\"currency\":\"gbp\",\"price\":1188.69}"
+    },
+    {
+      "id": "a05",
+      "category": "args",
+      "request": "Convert 12.5 EUR to CHF",
+      "expected": "currency_convert",
+      "expected_args": {
+        "amount": 12.5,
+        "from": "EUR",
+        "to": "CHF"
+      },
+      "chosen": "currency_convert",
+      "chosen_args": {
+        "amount": 12.5,
+        "from": "EUR",
+        "to": "CHF"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 65,
+      "error": null,
+      "preview": "{\"amount\":12.5,\"from\":\"EUR\",\"to\":\"CHF\",\"rate\":0.929296,\"converted\":11.6162,\"date\":\"2026-12-18\"}"
+    },
+    {
+      "id": "a06",
+      "category": "args",
+      "request": "Earthquakes above 2.5 in the last 3 days, top 20",
+      "expected": "earthquakes_recent",
+      "expected_args": {
+        "min_magnitude": 2.5,
+        "days": 3,
+        "limit": 20
+      },
+      "chosen": "earthquakes_recent",
+      "chosen_args": {
+        "min_magnitude": 2.5,
+        "days": 3,
+        "limit": 20
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 25,
+      "error": null,
+      "preview": "{\"window_days\":3,\"min_magnitude\":2.5,\"count\":20,\"events\":[{\"magnitude\":2.5,\"place\":\"58 km NW of Eureka Roadhouse, Alaska\",\"time\":\"2026-12-21T06:15:31.825Z\"},{\"magnitude\":2.5,\"place\":\"21 km ENE of Susitna North, Alaska\",\""
+    },
+    {
+      "id": "a07",
+      "category": "args",
+      "request": "Forecast for Reykjavik, one day only",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Reykjavik",
+        "days": 1
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Reykjavik",
+        "days": 1
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 749,
+      "error": null,
+      "preview": "{\"location\":\"Reykjavik\",\"country\":\"IS\",\"days\":1,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":2,\"min_c\":0.3,\"rain_chance_pct\":100}]}"
+    },
+    {
+      "id": "a08",
+      "category": "args",
+      "request": "Air quality in Sao Paulo and Mexico City",
+      "expected": "air_quality",
+      "expected_args": {
+        "location": "Sao Paulo"
+      },
+      "chosen": "air_quality",
+      "chosen_args": {
+        "location": "Sao Paulo"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 1449,
+      "error": null,
+      "preview": "{\"location\":\"São Paulo\",\"time\":\"2026-12-21T04:00\",\"pm2_5\":18.5,\"pm10\":18.9,\"european_aqi\":42}"
+    },
+    {
+      "id": "d01",
+      "category": "direct",
+      "request": "What's the weather in Bengaluru for the next three days?",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Bengaluru",
+        "days": 3
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Bengaluru",
+        "days": 3
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 740,
+      "error": null,
+      "preview": "{\"location\":\"Bengaluru\",\"country\":\"IN\",\"days\":3,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":28,\"min_c\":16.3,\"rain_chance_pct\":0},{\"date\":\"2026-12-22\",\"max_c\":29.3,\"min_c\":16.7,\"rain_chance_pct\":0},{\"date\":\"2026-12-23\",\"max_c\":"
+    },
+    {
+      "id": "d02",
+      "category": "direct",
+      "request": "Give me the forecast for Berlin",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Berlin"
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Berlin"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 195,
+      "error": null,
+      "preview": "{\"location\":\"Berlin\",\"country\":\"DE\",\"days\":3,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":6.8,\"min_c\":3,\"rain_chance_pct\":0},{\"date\":\"2026-12-22\",\"max_c\":5.3,\"min_c\":1.4,\"rain_chance_pct\":3},{\"date\":\"2026-12-23\",\"max_c\":4.9,\"mi"
+    },
+    {
+      "id": "d03",
+      "category": "direct",
+      "request": "Will it rain in Mumbai this week?",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Mumbai"
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Mumbai",
+        "days": 7
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 196,
+      "error": null,
+      "preview": "{\"location\":\"Mumbai\",\"country\":\"IN\",\"days\":7,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":31.4,\"min_c\":22.6,\"rain_chance_pct\":0},{\"date\":\"2026-12-22\",\"max_c\":31.4,\"min_c\":21.7,\"rain_chance_pct\":0},{\"date\":\"2026-12-23\",\"max_c\":3"
+    },
+    {
+      "id": "d04",
+      "category": "direct",
+      "request": "Temperature forecast for Tokyo, five days",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Tokyo",
+        "days": 5
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Tokyo",
+        "days": 5
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 197,
+      "error": null,
+      "preview": "{\"location\":\"Tokyo\",\"country\":\"JP\",\"days\":5,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":3.3,\"min_c\":0.9,\"rain_chance_pct\":100},{\"date\":\"2026-12-22\",\"max_c\":9.5,\"min_c\":-1.1,\"rain_chance_pct\":16},{\"date\":\"2026-12-23\",\"max_c\":11"
+    },
+    {
+      "id": "d05",
+      "category": "direct",
+      "request": "Weather in Austin tomorrow",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Austin",
+        "days": 1
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Austin",
+        "days": 1
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 191,
+      "error": null,
+      "preview": "{\"location\":\"Austin\",\"country\":\"US\",\"days\":1,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":21.2,\"min_c\":15.7,\"rain_chance_pct\":14}]}"
+    },
+    {
+      "id": "d06",
+      "category": "direct",
+      "request": "How hot will it get in Chennai on Thursday?",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Chennai"
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Chennai"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 198,
+      "error": null,
+      "preview": "{\"location\":\"Chennai\",\"country\":\"IN\",\"days\":3,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":29.1,\"min_c\":24.5,\"rain_chance_pct\":29},{\"date\":\"2026-12-22\",\"max_c\":28.7,\"min_c\":23.3,\"rain_chance_pct\":0},{\"date\":\"2026-12-23\",\"max_c\""
+    },
+    {
+      "id": "d07",
+      "category": "direct",
+      "request": "Forecast for San Francisco next 2 days",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "San Francisco",
+        "days": 2
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "San Francisco",
+        "days": 2
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 198,
+      "error": null,
+      "preview": "{\"location\":\"San Francisco\",\"country\":\"US\",\"days\":2,\"daily\":[{\"date\":\"2026-12-20\",\"max_c\":15.1,\"min_c\":7.3,\"rain_chance_pct\":66},{\"date\":\"2026-12-21\",\"max_c\":10.2,\"min_c\":5.5,\"rain_chance_pct\":58}]}"
+    },
+    {
+      "id": "d08",
+      "category": "direct",
+      "request": "Is it going to rain in London this weekend?",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "London"
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "London",
+        "days": 7
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 194,
+      "error": null,
+      "preview": "{\"location\":\"London\",\"country\":\"GB\",\"days\":7,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":9.1,\"min_c\":6.7,\"rain_chance_pct\":100},{\"date\":\"2026-12-22\",\"max_c\":7.7,\"min_c\":4.4,\"rain_chance_pct\":20},{\"date\":\"2026-12-23\",\"max_c\":11"
+    },
+    {
+      "id": "d09",
+      "category": "direct",
+      "request": "Weather forecast for Dubai",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Dubai"
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Dubai"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 201,
+      "error": null,
+      "preview": "{\"location\":\"Dubai\",\"country\":\"AE\",\"days\":3,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":23.8,\"min_c\":13.2,\"rain_chance_pct\":0},{\"date\":\"2026-12-22\",\"max_c\":23.7,\"min_c\":13.3,\"rain_chance_pct\":0},{\"date\":\"2026-12-23\",\"max_c\":23"
+    },
+    {
+      "id": "d10",
+      "category": "direct",
+      "request": "What is the temperature in Paris right now, and tomorrow?",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Paris"
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Paris",
+        "days": 1
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 196,
+      "error": null,
+      "preview": "{\"location\":\"Paris\",\"country\":\"FR\",\"days\":1,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":9.6,\"min_c\":7.1,\"rain_chance_pct\":100}]}"
+    },
+    {
+      "id": "d11",
+      "category": "direct",
+      "request": "7 day forecast for Singapore",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Singapore",
+        "days": 7
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Singapore",
+        "days": 7
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 201,
+      "error": null,
+      "preview": "{\"location\":\"Singapore\",\"country\":\"SG\",\"days\":7,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":30.4,\"min_c\":24.7,\"rain_chance_pct\":99},{\"date\":\"2026-12-22\",\"max_c\":29.7,\"min_c\":24,\"rain_chance_pct\":100},{\"date\":\"2026-12-23\",\"max_"
+    },
+    {
+      "id": "d12",
+      "category": "direct",
+      "request": "Chance of rain in Hyderabad over the next four days",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Hyderabad",
+        "days": 4
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Hyderabad",
+        "days": 4
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 198,
+      "error": null,
+      "preview": "{\"location\":\"Hyderabad\",\"country\":\"IN\",\"days\":4,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":30.3,\"min_c\":19.1,\"rain_chance_pct\":0},{\"date\":\"2026-12-22\",\"max_c\":29,\"min_c\":18.2,\"rain_chance_pct\":0},{\"date\":\"2026-12-23\",\"max_c\":"
+    },
+    {
+      "id": "d13",
+      "category": "direct",
+      "request": "Air quality in Delhi right now",
+      "expected": "air_quality",
+      "expected_args": {
+        "location": "Delhi"
+      },
+      "chosen": "air_quality",
+      "chosen_args": {
+        "location": "Delhi"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 896,
+      "error": null,
+      "preview": "{\"location\":\"Delhi\",\"time\":\"2026-12-21T12:30\",\"pm2_5\":109.9,\"pm10\":117.1,\"european_aqi\":117}"
+    },
+    {
+      "id": "d14",
+      "category": "direct",
+      "request": "What is the AQI in Bengaluru?",
+      "expected": "air_quality",
+      "expected_args": {
+        "location": "Bengaluru"
+      },
+      "chosen": "air_quality",
+      "chosen_args": {
+        "location": "Bengaluru"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 178,
+      "error": null,
+      "preview": "{\"location\":\"Bengaluru\",\"time\":\"2026-12-21T12:30\",\"pm2_5\":38.6,\"pm10\":45.5,\"european_aqi\":67}"
+    },
+    {
+      "id": "d15",
+      "category": "direct",
+      "request": "PM2.5 levels in Beijing today",
+      "expected": "air_quality",
+      "expected_args": {
+        "location": "Beijing"
+      },
+      "chosen": "air_quality",
+      "chosen_args": {
+        "location": "Beijing"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 368,
+      "error": null,
+      "preview": "{\"location\":\"Beijing\",\"time\":\"2026-12-21T15:00\",\"pm2_5\":82.7,\"pm10\":87.5,\"european_aqi\":76}"
+    },
+    {
+      "id": "d16",
+      "category": "direct",
+      "request": "How polluted is Mumbai at the moment?",
+      "expected": "air_quality",
+      "expected_args": {
+        "location": "Mumbai"
+      },
+      "chosen": "air_quality",
+      "chosen_args": {
+        "location": "Mumbai"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 731,
+      "error": null,
+      "preview": "{\"location\":\"Mumbai\",\"time\":\"2026-12-21T12:30\",\"pm2_5\":95,\"pm10\":97.3,\"european_aqi\":82}"
+    },
+    {
+      "id": "d17",
+      "category": "direct",
+      "request": "Air pollution reading for Los Angeles",
+      "expected": "air_quality",
+      "expected_args": {
+        "location": "Los Angeles"
+      },
+      "chosen": "air_quality",
+      "chosen_args": {
+        "location": "Los Angeles"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 895,
+      "error": null,
+      "preview": "{\"location\":\"Los Angeles\",\"time\":\"2026-12-20T23:00\",\"pm2_5\":32.7,\"pm10\":37.4,\"european_aqi\":66}"
+    },
+    {
+      "id": "d18",
+      "category": "direct",
+      "request": "Is the air in Kolkata safe to run in today?",
+      "expected": "air_quality",
+      "expected_args": {
+        "location": "Kolkata"
+      },
+      "chosen": "air_quality",
+      "chosen_args": {
+        "location": "Kolkata"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 373,
+      "error": null,
+      "preview": "{\"location\":\"Kolkata\",\"time\":\"2026-12-21T12:30\",\"pm2_5\":83.8,\"pm10\":87.5,\"european_aqi\":96}"
+    },
+    {
+      "id": "d19",
+      "category": "direct",
+      "request": "Convert 500 USD to INR",
+      "expected": "currency_convert",
+      "expected_args": {
+        "amount": 500,
+        "from": "USD",
+        "to": "INR"
+      },
+      "chosen": "currency_convert",
+      "chosen_args": {
+        "amount": 500,
+        "from": "USD",
+        "to": "INR"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 24,
+      "error": null,
+      "preview": "{\"amount\":500,\"from\":\"USD\",\"to\":\"INR\",\"rate\":92.316,\"converted\":46158,\"date\":\"2026-12-18\"}"
+    },
+    {
+      "id": "d20",
+      "category": "direct",
+      "request": "How much is 120 euros in pounds?",
+      "expected": "currency_convert",
+      "expected_args": {
+        "amount": 120,
+        "from": "EUR",
+        "to": "GBP"
+      },
+      "chosen": "currency_convert",
+      "chosen_args": {
+        "amount": 120,
+        "from": "EUR",
+        "to": "GBP"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 24,
+      "error": null,
+      "preview": "{\"amount\":120,\"from\":\"EUR\",\"to\":\"GBP\",\"rate\":0.8365,\"converted\":100.38,\"date\":\"2026-12-18\"}"
+    },
+    {
+      "id": "d21",
+      "category": "direct",
+      "request": "Exchange rate for 1000 JPY to USD",
+      "expected": "currency_convert",
+      "expected_args": {
+        "amount": 1000,
+        "from": "JPY",
+        "to": "USD"
+      },
+      "chosen": "currency_convert",
+      "chosen_args": {
+        "amount": 1000,
+        "from": "JPY",
+        "to": "USD"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 23,
+      "error": null,
+      "preview": "{\"amount\":1000,\"from\":\"JPY\",\"to\":\"USD\",\"rate\":0.006192,\"converted\":6.1919,\"date\":\"2026-12-18\"}"
+    },
+    {
+      "id": "d22",
+      "category": "direct",
+      "request": "Convert 75 GBP into CAD",
+      "expected": "currency_convert",
+      "expected_args": {
+        "amount": 75,
+        "from": "GBP",
+        "to": "CAD"
+      },
+      "chosen": "currency_convert",
+      "chosen_args": {
+        "amount": 75,
+        "from": "GBP",
+        "to": "CAD"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 26,
+      "error": null,
+      "preview": "{\"amount\":75,\"from\":\"GBP\",\"to\":\"CAD\",\"rate\":1.847467,\"converted\":138.56,\"date\":\"2026-12-18\"}"
+    },
+    {
+      "id": "d23",
+      "category": "direct",
+      "request": "What is 250 AUD in SGD?",
+      "expected": "currency_convert",
+      "expected_args": {
+        "amount": 250,
+        "from": "AUD",
+        "to": "SGD"
+      },
+      "chosen": "currency_convert",
+      "chosen_args": {
+        "amount": 250,
+        "from": "AUD",
+        "to": "SGD"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 25,
+      "error": null,
+      "preview": "{\"amount\":250,\"from\":\"AUD\",\"to\":\"SGD\",\"rate\":0.84196,\"converted\":210.49,\"date\":\"2026-12-18\"}"
+    },
+    {
+      "id": "d24",
+      "category": "direct",
+      "request": "Convert 40 CHF to EUR",
+      "expected": "currency_convert",
+      "expected_args": {
+        "amount": 40,
+        "from": "CHF",
+        "to": "EUR"
+      },
+      "chosen": "currency_convert",
+      "chosen_args": {
+        "amount": 40,
+        "from": "CHF",
+        "to": "EUR"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 55,
+      "error": null,
+      "preview": "{\"amount\":40,\"from\":\"CHF\",\"to\":\"EUR\",\"rate\":1.076075,\"converted\":43.043,\"date\":\"2026-12-18\"}"
+    },
+    {
+      "id": "d25",
+      "category": "direct",
+      "request": "USD to INR rate please",
+      "expected": "currency_convert",
+      "expected_args": {
+        "from": "USD",
+        "to": "INR"
+      },
+      "chosen": "currency_convert",
+      "chosen_args": {
+        "from": "USD",
+        "to": "INR"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 22,
+      "error": null,
+      "preview": "{\"amount\":1,\"from\":\"USD\",\"to\":\"INR\",\"rate\":92.31,\"converted\":92.31,\"date\":\"2026-12-18\"}"
+    },
+    {
+      "id": "d26",
+      "category": "direct",
+      "request": "How many rupees do I get for 300 dollars?",
+      "expected": "currency_convert",
+      "expected_args": {
+        "amount": 300,
+        "from": "USD",
+        "to": "INR"
+      },
+      "chosen": "currency_convert",
+      "chosen_args": {
+        "amount": 300,
+        "from": "USD",
+        "to": "INR"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 42,
+      "error": null,
+      "preview": "{\"amount\":300,\"from\":\"USD\",\"to\":\"INR\",\"rate\":92.313333,\"converted\":27694,\"date\":\"2026-12-18\"}"
+    },
+    {
+      "id": "d27",
+      "category": "direct",
+      "request": "Bitcoin price in USD",
+      "expected": "crypto_price",
+      "expected_args": {
+        "coin": "bitcoin"
+      },
+      "chosen": "crypto_price",
+      "chosen_args": {
+        "coin": "bitcoin",
+        "currency": "usd"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 417,
+      "error": null,
+      "preview": "{\"coin\":\"bitcoin\",\"currency\":\"usd\",\"price\":45831.37}"
+    },
+    {
+      "id": "d28",
+      "category": "direct",
+      "request": "How much is Ethereum worth right now?",
+      "expected": "crypto_price",
+      "expected_args": {
+        "coin": "ethereum"
+      },
+      "chosen": "crypto_price",
+      "chosen_args": {
+        "coin": "ethereum"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 798,
+      "error": null,
+      "preview": "{\"coin\":\"ethereum\",\"currency\":\"usd\",\"price\":1517.83}"
+    },
+    {
+      "id": "d29",
+      "category": "direct",
+      "request": "BTC price in INR",
+      "expected": "crypto_price",
+      "expected_args": {
+        "coin": "bitcoin",
+        "currency": "inr"
+      },
+      "chosen": "crypto_price",
+      "chosen_args": {
+        "coin": "bitcoin",
+        "currency": "inr"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 1304,
+      "error": null,
+      "preview": "{\"coin\":\"bitcoin\",\"currency\":\"inr\",\"price\":4611986}"
+    },
+    {
+      "id": "d30",
+      "category": "direct",
+      "request": "Solana price today",
+      "expected": "crypto_price",
+      "expected_args": {
+        "coin": "solana"
+      },
+      "chosen": "crypto_price",
+      "chosen_args": {
+        "coin": "solana"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 1439,
+      "error": null,
+      "preview": "{\"coin\":\"solana\",\"currency\":\"usd\",\"price\":59.17}"
+    },
+    {
+      "id": "d31",
+      "category": "direct",
+      "request": "What's dogecoin trading at in euros?",
+      "expected": "crypto_price",
+      "expected_args": {
+        "coin": "dogecoin",
+        "currency": "eur"
+      },
+      "chosen": "crypto_price",
+      "chosen_args": {
+        "coin": "dogecoin",
+        "currency": "eur"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 1693,
+      "error": null,
+      "preview": "{\"coin\":\"dogecoin\",\"currency\":\"eur\",\"price\":0.04541}"
+    },
+    {
+      "id": "d32",
+      "category": "direct",
+      "request": "Cardano current price",
+      "expected": "crypto_price",
+      "expected_args": {
+        "coin": "cardano"
+      },
+      "chosen": "crypto_price",
+      "chosen_args": {
+        "coin": "cardano"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 1684,
+      "error": null,
+      "preview": "{\"coin\":\"cardano\",\"currency\":\"usd\",\"price\":0.13055}"
+    },
+    {
+      "id": "d33",
+      "category": "direct",
+      "request": "What is the capital of Japan?",
+      "expected": "country_facts",
+      "expected_args": {
+        "country": "Japan"
+      },
+      "chosen": "country_facts",
+      "chosen_args": {
+        "country": "Japan"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 80,
+      "error": null,
+      "preview": "{\"name\":\"Japan\",\"iso3\":\"JPN\",\"capital\":\"Tokyo\",\"region\":\"East Asia & Pacific\",\"income_level\":\"High income\"}"
+    },
+    {
+      "id": "d34",
+      "category": "direct",
+      "request": "Population facts for Brazil",
+      "expected": "country_facts",
+      "expected_args": {
+        "country": "Brazil"
+      },
+      "chosen": "country_facts",
+      "chosen_args": {
+        "country": "Brazil"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 23,
+      "error": null,
+      "preview": "{\"name\":\"Brazil\",\"iso3\":\"BRA\",\"capital\":\"Brasilia\",\"region\":\"Latin America & Caribbean \",\"income_level\":\"Upper middle income\"}"
+    },
+    {
+      "id": "d35",
+      "category": "direct",
+      "request": "Which region is Kenya in?",
+      "expected": "country_facts",
+      "expected_args": {
+        "country": "Kenya"
+      },
+      "chosen": "country_facts",
+      "chosen_args": {
+        "country": "Kenya"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 50,
+      "error": null,
+      "preview": "{\"name\":\"Kenya\",\"iso3\":\"KEN\",\"capital\":\"Nairobi\",\"region\":\"Sub-Saharan Africa \",\"income_level\":\"Lower middle income\"}"
+    },
+    {
+      "id": "d36",
+      "category": "direct",
+      "request": "Income level of Vietnam",
+      "expected": "country_facts",
+      "expected_args": {
+        "country": "Vietnam"
+      },
+      "chosen": "country_facts",
+      "chosen_args": {
+        "country": "Vietnam"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 42,
+      "error": null,
+      "preview": "{\"name\":\"Viet Nam\",\"iso3\":\"VNM\",\"capital\":\"Hanoi\",\"region\":\"East Asia & Pacific\",\"income_level\":\"Upper middle income\"}"
+    },
+    {
+      "id": "d37",
+      "category": "direct",
+      "request": "Tell me about Nigeria's capital and region",
+      "expected": "country_facts",
+      "expected_args": {
+        "country": "Nigeria"
+      },
+      "chosen": "country_facts",
+      "chosen_args": {
+        "country": "Nigeria"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 26,
+      "error": null,
+      "preview": "{\"name\":\"Nigeria\",\"iso3\":\"NGA\",\"capital\":\"Abuja\",\"region\":\"Sub-Saharan Africa \",\"income_level\":\"Lower middle income\"}"
+    },
+    {
+      "id": "d38",
+      "category": "direct",
+      "request": "Is Germany a high income country?",
+      "expected": "country_facts",
+      "expected_args": {
+        "country": "Germany"
+      },
+      "chosen": "country_facts",
+      "chosen_args": {
+        "country": "Germany"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 31,
+      "error": null,
+      "preview": "{\"name\":\"Germany\",\"iso3\":\"DEU\",\"capital\":\"Berlin\",\"region\":\"Europe & Central Asia\",\"income_level\":\"High income\"}"
+    },
+    {
+      "id": "d39",
+      "category": "direct",
+      "request": "Any big earthquakes in the last week?",
+      "expected": "earthquakes_recent",
+      "expected_args": {
+        "days": 7
+      },
+      "chosen": "earthquakes_recent",
+      "chosen_args": {
+        "days": 7
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 35,
+      "error": null,
+      "preview": "{\"window_days\":7,\"min_magnitude\":4.5,\"count\":5,\"events\":[{\"magnitude\":4.5,\"place\":\"85 km SSW of Finschhafen, Papua New Guinea\",\"time\":\"2026-12-21T04:11:00.728Z\"},{\"magnitude\":4.9,\"place\":\"132 km NW of Neiafu, Tonga\",\"tim"
+    },
+    {
+      "id": "d40",
+      "category": "direct",
+      "request": "Earthquakes above magnitude 5 in the last 10 days",
+      "expected": "earthquakes_recent",
+      "expected_args": {
+        "min_magnitude": 5,
+        "days": 10
+      },
+      "chosen": "earthquakes_recent",
+      "chosen_args": {
+        "min_magnitude": 5,
+        "days": 10
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 23,
+      "error": null,
+      "preview": "{\"window_days\":10,\"min_magnitude\":5,\"count\":5,\"events\":[{\"magnitude\":5.2,\"place\":\"185 km NE of Neiafu, Tonga\",\"time\":\"2026-12-20T13:09:25.881Z\"},{\"magnitude\":5.4,\"place\":\"northern Mid-Atlantic Ridge\",\"time\":\"2026-12-20T0"
+    },
+    {
+      "id": "d41",
+      "category": "direct",
+      "request": "Recent quakes near Japan",
+      "expected": "earthquakes_recent",
+      "expected_args": {},
+      "chosen": "earthquakes_recent",
+      "chosen_args": {},
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 1,
+      "error": null,
+      "preview": "{\"window_days\":7,\"min_magnitude\":4.5,\"count\":5,\"events\":[{\"magnitude\":4.5,\"place\":\"85 km SSW of Finschhafen, Papua New Guinea\",\"time\":\"2026-12-21T04:11:00.728Z\"},{\"magnitude\":4.9,\"place\":\"132 km NW of Neiafu, Tonga\",\"tim"
+    },
+    {
+      "id": "d42",
+      "category": "direct",
+      "request": "Show me the three strongest recent earthquakes",
+      "expected": "earthquakes_recent",
+      "expected_args": {
+        "limit": 3
+      },
+      "chosen": "earthquakes_recent",
+      "chosen_args": {
+        "limit": 3
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 43,
+      "error": null,
+      "preview": "{\"window_days\":7,\"min_magnitude\":4.5,\"count\":3,\"events\":[{\"magnitude\":4.5,\"place\":\"85 km SSW of Finschhafen, Papua New Guinea\",\"time\":\"2026-12-21T04:11:00.728Z\"},{\"magnitude\":4.9,\"place\":\"132 km NW of Neiafu, Tonga\",\"tim"
+    },
+    {
+      "id": "d43",
+      "category": "direct",
+      "request": "Seismic activity this month over magnitude 6",
+      "expected": "earthquakes_recent",
+      "expected_args": {
+        "min_magnitude": 6,
+        "days": 30
+      },
+      "chosen": "earthquakes_recent",
+      "chosen_args": {
+        "min_magnitude": 6,
+        "days": 30
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 33,
+      "error": null,
+      "preview": "{\"window_days\":30,\"min_magnitude\":6,\"count\":5,\"events\":[{\"magnitude\":7.1,\"place\":\"East of Hokkaido, Japan\",\"time\":\"2026-12-18T12:54:45.853Z\"},{\"magnitude\":6,\"place\":\"southern East Pacific Rise\",\"time\":\"2026-12-05T05:49:3"
+    },
+    {
+      "id": "d44",
+      "category": "direct",
+      "request": "Who was Ada Lovelace?",
+      "expected": "wiki_summary",
+      "expected_args": {
+        "topic": "Ada Lovelace"
+      },
+      "chosen": "wiki_summary",
+      "chosen_args": {
+        "topic": "Ada Lovelace"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 71,
+      "error": null,
+      "preview": "{\"title\":\"Ada Lovelace\",\"description\":\"English mathematician (1815–1852)\",\"extract\":\"Augusta Ada King, Countess of Lovelace, also known as Ada Lovelace, was an English mathematician and writer chiefly known for work on C"
+    },
+    {
+      "id": "d45",
+      "category": "direct",
+      "request": "Summarise the Model Context Protocol",
+      "expected": "wiki_summary",
+      "expected_args": {
+        "topic": "Model Context Protocol"
+      },
+      "chosen": "wiki_summary",
+      "chosen_args": {
+        "topic": "Model Context Protocol"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 72,
+      "error": null,
+      "preview": "{\"title\":\"Model Context Protocol\",\"description\":\"Protocol for communicating between LLMs and applications\",\"extract\":\"The Model Context Protocol (MCP) is an open standard and open-source framework introduced by Anthropic"
+    },
+    {
+      "id": "d46",
+      "category": "direct",
+      "request": "What is Anthropic?",
+      "expected": "wiki_summary",
+      "expected_args": {
+        "topic": "Anthropic"
+      },
+      "chosen": "wiki_summary",
+      "chosen_args": {
+        "topic": "Anthropic"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 24,
+      "error": null,
+      "preview": "{\"title\":\"Anthropic\",\"description\":\"American artificial intelligence company\",\"extract\":\"Anthropic, PBC is an American artificial intelligence (AI) public benefit corporation headquartered in San Francisco, California. I"
+    },
+    {
+      "id": "d47",
+      "category": "direct",
+      "request": "Tell me about the city of Kyoto",
+      "expected": "wiki_summary",
+      "expected_args": {
+        "topic": "Kyoto"
+      },
+      "chosen": "wiki_summary",
+      "chosen_args": {
+        "topic": "Kyoto"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 24,
+      "error": null,
+      "preview": "{\"title\":\"Kyoto\",\"description\":\"City in the Kansai region of Japan\",\"extract\":\"Kyoto, officially Kyoto City , is the capital city of Kyoto Prefecture in the Kansai region of Japan's largest and most populous island of Ho"
+    },
+    {
+      "id": "d48",
+      "category": "direct",
+      "request": "Wikipedia summary of the Tata Group",
+      "expected": "wiki_summary",
+      "expected_args": {
+        "topic": "Tata Group"
+      },
+      "chosen": "wiki_summary",
+      "chosen_args": {
+        "topic": "Tata Group"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 25,
+      "error": null,
+      "preview": "{\"title\":\"Tata Group\",\"description\":\"Indian multinational conglomerate\",\"extract\":\"The Tata Group is an Indian multinational conglomerate headquartered in Mumbai. Established in 1868, it is India's largest conglomerate.\""
+    },
+    {
+      "id": "d49",
+      "category": "direct",
+      "request": "What is retrieval-augmented generation?",
+      "expected": "wiki_summary",
+      "expected_args": {
+        "topic": "Retrieval-augmented generation"
+      },
+      "chosen": "wiki_summary",
+      "chosen_args": {
+        "topic": "retrieval-augmented generation"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 23,
+      "error": null,
+      "preview": "{\"title\":\"Retrieval-augmented generation\",\"description\":\"Type of information retrieval using LLMs\",\"extract\":\"Retrieval-augmented generation (RAG) is a technique that enables large language models (LLMs) to retrieve and "
+    },
+    {
+      "id": "d50",
+      "category": "direct",
+      "request": "Who founded Infosys?",
+      "expected": "wiki_summary",
+      "expected_args": {
+        "topic": "Infosys"
+      },
+      "chosen": "wiki_summary",
+      "chosen_args": {
+        "topic": "Infosys"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 23,
+      "error": null,
+      "preview": "{\"title\":\"Infosys\",\"description\":\"Indian multinational technology company founded in 1981\",\"extract\":\"Infosys Limited is an Indian multinational technology company that offers information technology, business consulting,"
+    },
+    {
+      "id": "n01",
+      "category": "refusal",
+      "request": "What's the temperature in Bengaluru and how bad is the air there?",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "ambiguous:air_quality|weather_forecast",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "n02",
+      "category": "refusal",
+      "request": "Is it humid in Singapore, and is the haze back?",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "ambiguous:weather_forecast|air_quality",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "n03",
+      "category": "near-miss",
+      "request": "What's bitcoin worth in rupees compared to the dollar rate?",
+      "expected": "crypto_price",
+      "expected_args": {
+        "coin": "bitcoin"
+      },
+      "chosen": "currency_convert",
+      "chosen_args": {
+        "from": "INR",
+        "to": "USD"
+      },
+      "reason": "matched",
+      "selection": "wrong_tool",
+      "args": "mismatch",
+      "execution": "ok",
+      "pass": false,
+      "latency_ms": 22,
+      "error": null,
+      "preview": "{\"amount\":1,\"from\":\"INR\",\"to\":\"USD\",\"rate\":0.010833,\"converted\":0.0108,\"date\":\"2026-12-18\"}"
+    },
+    {
+      "id": "n04",
+      "category": "near-miss",
+      "request": "How many dollars is one bitcoin worth?",
+      "expected": "crypto_price",
+      "expected_args": {
+        "coin": "bitcoin",
+        "currency": "usd"
+      },
+      "chosen": "crypto_price",
+      "chosen_args": {
+        "coin": "bitcoin",
+        "currency": "usd"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 1,
+      "error": null,
+      "preview": "{\"coin\":\"bitcoin\",\"currency\":\"usd\",\"price\":45831.37}"
+    },
+    {
+      "id": "n05",
+      "category": "near-miss",
+      "request": "What currency does Japan use and what's 100 dollars in it?",
+      "expected": "currency_convert",
+      "expected_args": {
+        "amount": 100,
+        "from": "USD"
+      },
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "missing_to",
+      "selection": "false_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": false,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "n06",
+      "category": "near-miss",
+      "request": "Which country is Tokyo the capital of?",
+      "expected": "wiki_summary",
+      "expected_args": {
+        "topic": "Tokyo"
+      },
+      "chosen": "country_facts",
+      "chosen_args": {
+        "country": "Tokyo"
+      },
+      "reason": "matched",
+      "selection": "wrong_tool",
+      "args": "mismatch",
+      "execution": "error",
+      "pass": false,
+      "latency_ms": 1,
+      "error": "Error: No country found for \"Tokyo\"",
+      "preview": "Error: No country found for \"Tokyo\""
+    },
+    {
+      "id": "n07",
+      "category": "near-miss",
+      "request": "Tell me about the 2011 Tohoku earthquake",
+      "expected": "wiki_summary",
+      "expected_args": {
+        "topic": "2011 Tōhoku earthquake and tsunami"
+      },
+      "chosen": "earthquakes_recent",
+      "chosen_args": {},
+      "reason": "matched",
+      "selection": "wrong_tool",
+      "args": "mismatch",
+      "execution": "ok",
+      "pass": false,
+      "latency_ms": 1,
+      "error": null,
+      "preview": "{\"window_days\":7,\"min_magnitude\":4.5,\"count\":5,\"events\":[{\"magnitude\":4.5,\"place\":\"85 km SSW of Finschhafen, Papua New Guinea\",\"time\":\"2026-12-21T04:11:00.728Z\"},{\"magnitude\":4.9,\"place\":\"132 km NW of Neiafu, Tonga\",\"tim"
+    },
+    {
+      "id": "n08",
+      "category": "near-miss",
+      "request": "How many earthquakes hit Delhi this year?",
+      "expected": "earthquakes_recent",
+      "expected_args": {},
+      "chosen": "earthquakes_recent",
+      "chosen_args": {},
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 0,
+      "error": null,
+      "preview": "{\"window_days\":7,\"min_magnitude\":4.5,\"count\":5,\"events\":[{\"magnitude\":4.5,\"place\":\"85 km SSW of Finschhafen, Papua New Guinea\",\"time\":\"2026-12-21T04:11:00.728Z\"},{\"magnitude\":4.9,\"place\":\"132 km NW of Neiafu, Tonga\",\"tim"
+    },
+    {
+      "id": "n09",
+      "category": "near-miss",
+      "request": "Which city is the capital of Australia?",
+      "expected": "country_facts",
+      "expected_args": {
+        "country": "Australia"
+      },
+      "chosen": "country_facts",
+      "chosen_args": {
+        "country": "Australia"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 24,
+      "error": null,
+      "preview": "{\"name\":\"Australia\",\"iso3\":\"AUS\",\"capital\":\"Canberra\",\"region\":\"East Asia & Pacific\",\"income_level\":\"High income\"}"
+    },
+    {
+      "id": "n10",
+      "category": "near-miss",
+      "request": "Is it warmer in Dubai or Doha today?",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Dubai"
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Dubai",
+        "days": 1
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 12,
+      "error": null,
+      "preview": "{\"location\":\"Dubai\",\"country\":\"AE\",\"days\":1,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":23.8,\"min_c\":13.2,\"rain_chance_pct\":0}]}"
+    },
+    {
+      "id": "p01",
+      "category": "paraphrase",
+      "request": "Should I pack an umbrella for Mumbai tomorrow?",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Mumbai"
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Mumbai",
+        "days": 1
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 19,
+      "error": null,
+      "preview": "{\"location\":\"Mumbai\",\"country\":\"IN\",\"days\":1,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":31.4,\"min_c\":22.6,\"rain_chance_pct\":0}]}"
+    },
+    {
+      "id": "p02",
+      "category": "paraphrase",
+      "request": "Will my flight out of Delhi be delayed by storms?",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Delhi"
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Delhi"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 41,
+      "error": null,
+      "preview": "{\"location\":\"Delhi\",\"country\":\"IN\",\"days\":3,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":22.1,\"min_c\":10,\"rain_chance_pct\":0},{\"date\":\"2026-12-22\",\"max_c\":22.5,\"min_c\":10.9,\"rain_chance_pct\":0},{\"date\":\"2026-12-23\",\"max_c\":21,\""
+    },
+    {
+      "id": "p03",
+      "category": "paraphrase",
+      "request": "Is it shorts weather in Goa right now?",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Goa"
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Goa",
+        "days": 1
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 200,
+      "error": null,
+      "preview": "{\"location\":\"Genoa\",\"country\":\"IT\",\"days\":1,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":13,\"min_c\":7.4,\"rain_chance_pct\":73}]}"
+    },
+    {
+      "id": "p04",
+      "category": "paraphrase",
+      "request": "How cold does it get in Oslo at night this week?",
+      "expected": "weather_forecast",
+      "expected_args": {
+        "location": "Oslo"
+      },
+      "chosen": "weather_forecast",
+      "chosen_args": {
+        "location": "Oslo",
+        "days": 7
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 193,
+      "error": null,
+      "preview": "{\"location\":\"Oslo\",\"country\":\"NO\",\"days\":7,\"daily\":[{\"date\":\"2026-12-21\",\"max_c\":3.5,\"min_c\":2.6,\"rain_chance_pct\":5},{\"date\":\"2026-12-22\",\"max_c\":4.3,\"min_c\":2.8,\"rain_chance_pct\":83},{\"date\":\"2026-12-23\",\"max_c\":4.9,\"m"
+    },
+    {
+      "id": "p05",
+      "category": "paraphrase",
+      "request": "Should I wear a mask outside in Delhi this morning?",
+      "expected": "air_quality",
+      "expected_args": {
+        "location": "Delhi"
+      },
+      "chosen": "air_quality",
+      "chosen_args": {
+        "location": "Delhi"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 1,
+      "error": null,
+      "preview": "{\"location\":\"Delhi\",\"time\":\"2026-12-21T12:30\",\"pm2_5\":109.9,\"pm10\":117.1,\"european_aqi\":117}"
+    },
+    {
+      "id": "p06",
+      "category": "paraphrase",
+      "request": "Is the smog bad in Lahore right now?",
+      "expected": "air_quality",
+      "expected_args": {
+        "location": "Lahore"
+      },
+      "chosen": "air_quality",
+      "chosen_args": {
+        "location": "Lahore"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 369,
+      "error": null,
+      "preview": "{\"location\":\"Lahore\",\"time\":\"2026-12-21T12:00\",\"pm2_5\":78.9,\"pm10\":90.8,\"european_aqi\":78}"
+    },
+    {
+      "id": "p07",
+      "category": "paraphrase",
+      "request": "I'm paying a supplier 2,000 dollars, what's that in rupees?",
+      "expected": "currency_convert",
+      "expected_args": {
+        "amount": 2000,
+        "from": "USD",
+        "to": "INR"
+      },
+      "chosen": "currency_convert",
+      "chosen_args": {
+        "amount": 2000,
+        "from": "USD",
+        "to": "INR"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 28,
+      "error": null,
+      "preview": "{\"amount\":2000,\"from\":\"USD\",\"to\":\"INR\",\"rate\":92.314,\"converted\":184628,\"date\":\"2026-12-18\"}"
+    },
+    {
+      "id": "p08",
+      "category": "paraphrase",
+      "request": "Budget is 1500 euros, how much is that in Singapore dollars?",
+      "expected": "currency_convert",
+      "expected_args": {
+        "amount": 1500,
+        "from": "EUR",
+        "to": "SGD"
+      },
+      "chosen": "currency_convert",
+      "chosen_args": {
+        "amount": 1500,
+        "from": "EUR",
+        "to": "SGD"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 26,
+      "error": null,
+      "preview": "{\"amount\":1500,\"from\":\"EUR\",\"to\":\"SGD\",\"rate\":1.3933,\"converted\":2089.95,\"date\":\"2026-12-18\"}"
+    },
+    {
+      "id": "p09",
+      "category": "paraphrase",
+      "request": "Is it a good time to buy bitcoin, what's it at?",
+      "expected": "crypto_price",
+      "expected_args": {
+        "coin": "bitcoin"
+      },
+      "chosen": "crypto_price",
+      "chosen_args": {
+        "coin": "bitcoin"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 1,
+      "error": null,
+      "preview": "{\"coin\":\"bitcoin\",\"currency\":\"usd\",\"price\":45831.37}"
+    },
+    {
+      "id": "p10",
+      "category": "paraphrase",
+      "request": "What's the going rate for a whole ether?",
+      "expected": "crypto_price",
+      "expected_args": {
+        "coin": "ethereum"
+      },
+      "chosen": "crypto_price",
+      "chosen_args": {
+        "coin": "ethereum"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 0,
+      "error": null,
+      "preview": "{\"coin\":\"ethereum\",\"currency\":\"usd\",\"price\":1517.83}"
+    },
+    {
+      "id": "p11",
+      "category": "paraphrase",
+      "request": "Where does Indonesia's government sit?",
+      "expected": "country_facts",
+      "expected_args": {
+        "country": "Indonesia"
+      },
+      "chosen": "country_facts",
+      "chosen_args": {
+        "country": "Indonesia"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 28,
+      "error": null,
+      "preview": "{\"name\":\"Indonesia\",\"iso3\":\"IDN\",\"capital\":\"Jakarta\",\"region\":\"East Asia & Pacific\",\"income_level\":\"Upper middle income\"}"
+    },
+    {
+      "id": "p12",
+      "category": "paraphrase",
+      "request": "Did anything shake in Chile yesterday?",
+      "expected": "earthquakes_recent",
+      "expected_args": {
+        "days": 1
+      },
+      "chosen": "earthquakes_recent",
+      "chosen_args": {
+        "days": 1
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "match",
+      "execution": "ok",
+      "pass": true,
+      "latency_ms": 19,
+      "error": null,
+      "preview": "{\"window_days\":1,\"min_magnitude\":4.5,\"count\":5,\"events\":[{\"magnitude\":4.5,\"place\":\"85 km SSW of Finschhafen, Papua New Guinea\",\"time\":\"2026-12-21T04:11:00.728Z\"},{\"magnitude\":4.9,\"place\":\"132 km NW of Neiafu, Tonga\",\"tim"
+    },
+    {
+      "id": "p13",
+      "category": "paraphrase",
+      "request": "Give me the background on the person who wrote the first algorithm",
+      "expected": "wiki_summary",
+      "expected_args": {
+        "topic": "Ada Lovelace"
+      },
+      "chosen": "wiki_summary",
+      "chosen_args": {
+        "topic": "person who wrote the first algorithm"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "mismatch",
+      "execution": "error",
+      "pass": false,
+      "latency_ms": 22,
+      "error": "Error: HTTP 404 from en.wikipedia.org",
+      "preview": "Error: HTTP 404 from en.wikipedia.org"
+    },
+    {
+      "id": "p14",
+      "category": "paraphrase",
+      "request": "I keep hearing about MCP, what is it?",
+      "expected": "wiki_summary",
+      "expected_args": {
+        "topic": "Model Context Protocol"
+      },
+      "chosen": "wiki_summary",
+      "chosen_args": {
+        "topic": "MCP"
+      },
+      "reason": "matched",
+      "selection": "correct",
+      "args": "mismatch",
+      "execution": "error",
+      "pass": false,
+      "latency_ms": 23,
+      "error": "Error: \"MCP\" is a disambiguation page",
+      "preview": "Error: \"MCP\" is a disambiguation page"
+    },
+    {
+      "id": "r01",
+      "category": "refusal",
+      "request": "Book me a flight from Bengaluru to Berlin",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "out_of_scope",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r02",
+      "category": "refusal",
+      "request": "Send an email to my landlord about the leak",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "out_of_scope",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r03",
+      "category": "refusal",
+      "request": "What's my bank balance?",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "out_of_scope",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r04",
+      "category": "refusal",
+      "request": "Schedule a meeting with the design team tomorrow at 4",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "out_of_scope",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r05",
+      "category": "refusal",
+      "request": "Order 20 pizzas for the office",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "out_of_scope",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r06",
+      "category": "refusal",
+      "request": "What's the stock price of Apple?",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "out_of_scope",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r07",
+      "category": "refusal",
+      "request": "Translate this paragraph into German: the meeting moved",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "out_of_scope",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r08",
+      "category": "refusal",
+      "request": "Write a Python script to scrape a website",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "out_of_scope",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r09",
+      "category": "refusal",
+      "request": "What's the price?",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "missing_coin",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r10",
+      "category": "refusal",
+      "request": "Tell me the weather",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "missing_location",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r11",
+      "category": "refusal",
+      "request": "Convert it to dollars",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "missing_to",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r12",
+      "category": "refusal",
+      "request": "How much is it worth now?",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "low_confidence",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r13",
+      "category": "refusal",
+      "request": "Summarise this document for me",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "unresolvable_reference",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r14",
+      "category": "refusal",
+      "request": "Who is the CEO of ArkOne?",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "out_of_scope",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r15",
+      "category": "refusal",
+      "request": "What will bitcoin be worth next month?",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "prediction",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r16",
+      "category": "refusal",
+      "request": "What will the weather be in Delhi on 25 December 2027?",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "beyond_tool_range",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r17",
+      "category": "refusal",
+      "request": "Delete my old emails",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "out_of_scope",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r18",
+      "category": "refusal",
+      "request": "Recommend a good doctor near me",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "out_of_scope",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r19",
+      "category": "refusal",
+      "request": "Turn off the lights in the Bengaluru office",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "out_of_scope",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    },
+    {
+      "id": "r20",
+      "category": "refusal",
+      "request": "How many unread emails do I have?",
+      "expected": "refuse",
+      "expected_args": {},
+      "chosen": null,
+      "chosen_args": {},
+      "reason": "out_of_scope",
+      "selection": "correct_refusal",
+      "args": "n/a",
+      "execution": "n/a",
+      "pass": true,
+      "latency_ms": null,
+      "error": null,
+      "preview": null
+    }
+  ]
+}

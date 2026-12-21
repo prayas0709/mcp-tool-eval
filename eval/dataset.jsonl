@@ -1,0 +1,102 @@
+{"id": "a01", "request": "Convert 2500 USD to INR at today's rate", "tool": "currency_convert", "args": {"amount": 2500, "from": "USD", "to": "INR"}, "category": "args"}
+{"id": "a02", "request": "Show me 15 recent earthquakes over magnitude 4.5", "tool": "earthquakes_recent", "args": {"min_magnitude": 4.5, "limit": 15}, "category": "args"}
+{"id": "a03", "request": "Weather in Nairobi for 6 days", "tool": "weather_forecast", "args": {"location": "Nairobi", "days": 6}, "category": "args"}
+{"id": "a04", "request": "Ethereum price in GBP", "tool": "crypto_price", "args": {"coin": "ethereum", "currency": "gbp"}, "category": "args"}
+{"id": "a05", "request": "Convert 12.5 EUR to CHF", "tool": "currency_convert", "args": {"amount": 12.5, "from": "EUR", "to": "CHF"}, "category": "args"}
+{"id": "a06", "request": "Earthquakes above 2.5 in the last 3 days, top 20", "tool": "earthquakes_recent", "args": {"min_magnitude": 2.5, "days": 3, "limit": 20}, "category": "args"}
+{"id": "a07", "request": "Forecast for Reykjavik, one day only", "tool": "weather_forecast", "args": {"location": "Reykjavik", "days": 1}, "category": "args"}
+{"id": "a08", "request": "Air quality in Sao Paulo and Mexico City", "tool": "air_quality", "args": {"location": "Sao Paulo"}, "category": "args"}
+{"id": "d01", "request": "What's the weather in Bengaluru for the next three days?", "tool": "weather_forecast", "args": {"location": "Bengaluru", "days": 3}, "category": "direct"}
+{"id": "d02", "request": "Give me the forecast for Berlin", "tool": "weather_forecast", "args": {"location": "Berlin"}, "category": "direct"}
+{"id": "d03", "request": "Will it rain in Mumbai this week?", "tool": "weather_forecast", "args": {"location": "Mumbai"}, "category": "direct"}
+{"id": "d04", "request": "Temperature forecast for Tokyo, five days", "tool": "weather_forecast", "args": {"location": "Tokyo", "days": 5}, "category": "direct"}
+{"id": "d05", "request": "Weather in Austin tomorrow", "tool": "weather_forecast", "args": {"location": "Austin", "days": 1}, "category": "direct"}
+{"id": "d06", "request": "How hot will it get in Chennai on Thursday?", "tool": "weather_forecast", "args": {"location": "Chennai"}, "category": "direct"}
+{"id": "d07", "request": "Forecast for San Francisco next 2 days", "tool": "weather_forecast", "args": {"location": "San Francisco", "days": 2}, "category": "direct"}
+{"id": "d08", "request": "Is it going to rain in London this weekend?", "tool": "weather_forecast", "args": {"location": "London"}, "category": "direct"}
+{"id": "d09", "request": "Weather forecast for Dubai", "tool": "weather_forecast", "args": {"location": "Dubai"}, "category": "direct"}
+{"id": "d10", "request": "What is the temperature in Paris right now, and tomorrow?", "tool": "weather_forecast", "args": {"location": "Paris"}, "category": "direct"}
+{"id": "d11", "request": "7 day forecast for Singapore", "tool": "weather_forecast", "args": {"location": "Singapore", "days": 7}, "category": "direct"}
+{"id": "d12", "request": "Chance of rain in Hyderabad over the next four days", "tool": "weather_forecast", "args": {"location": "Hyderabad", "days": 4}, "category": "direct"}
+{"id": "d13", "request": "Air quality in Delhi right now", "tool": "air_quality", "args": {"location": "Delhi"}, "category": "direct"}
+{"id": "d14", "request": "What is the AQI in Bengaluru?", "tool": "air_quality", "args": {"location": "Bengaluru"}, "category": "direct"}
+{"id": "d15", "request": "PM2.5 levels in Beijing today", "tool": "air_quality", "args": {"location": "Beijing"}, "category": "direct"}
+{"id": "d16", "request": "How polluted is Mumbai at the moment?", "tool": "air_quality", "args": {"location": "Mumbai"}, "category": "direct"}
+{"id": "d17", "request": "Air pollution reading for Los Angeles", "tool": "air_quality", "args": {"location": "Los Angeles"}, "category": "direct"}
+{"id": "d18", "request": "Is the air in Kolkata safe to run in today?", "tool": "air_quality", "args": {"location": "Kolkata"}, "category": "direct"}
+{"id": "d19", "request": "Convert 500 USD to INR", "tool": "currency_convert", "args": {"amount": 500, "from": "USD", "to": "INR"}, "category": "direct"}
+{"id": "d20", "request": "How much is 120 euros in pounds?", "tool": "currency_convert", "args": {"amount": 120, "from": "EUR", "to": "GBP"}, "category": "direct"}
+{"id": "d21", "request": "Exchange rate for 1000 JPY to USD", "tool": "currency_convert", "args": {"amount": 1000, "from": "JPY", "to": "USD"}, "category": "direct"}
+{"id": "d22", "request": "Convert 75 GBP into CAD", "tool": "currency_convert", "args": {"amount": 75, "from": "GBP", "to": "CAD"}, "category": "direct"}
+{"id": "d23", "request": "What is 250 AUD in SGD?", "tool": "currency_convert", "args": {"amount": 250, "from": "AUD", "to": "SGD"}, "category": "direct"}
+{"id": "d24", "request": "Convert 40 CHF to EUR", "tool": "currency_convert", "args": {"amount": 40, "from": "CHF", "to": "EUR"}, "category": "direct"}
+{"id": "d25", "request": "USD to INR rate please", "tool": "currency_convert", "args": {"from": "USD", "to": "INR"}, "category": "direct"}
+{"id": "d26", "request": "How many rupees do I get for 300 dollars?", "tool": "currency_convert", "args": {"amount": 300, "from": "USD", "to": "INR"}, "category": "direct"}
+{"id": "d27", "request": "Bitcoin price in USD", "tool": "crypto_price", "args": {"coin": "bitcoin"}, "category": "direct"}
+{"id": "d28", "request": "How much is Ethereum worth right now?", "tool": "crypto_price", "args": {"coin": "ethereum"}, "category": "direct"}
+{"id": "d29", "request": "BTC price in INR", "tool": "crypto_price", "args": {"coin": "bitcoin", "currency": "inr"}, "category": "direct"}
+{"id": "d30", "request": "Solana price today", "tool": "crypto_price", "args": {"coin": "solana"}, "category": "direct"}
+{"id": "d31", "request": "What's dogecoin trading at in euros?", "tool": "crypto_price", "args": {"coin": "dogecoin", "currency": "eur"}, "category": "direct"}
+{"id": "d32", "request": "Cardano current price", "tool": "crypto_price", "args": {"coin": "cardano"}, "category": "direct"}
+{"id": "d33", "request": "What is the capital of Japan?", "tool": "country_facts", "args": {"country": "Japan"}, "category": "direct"}
+{"id": "d34", "request": "Population facts for Brazil", "tool": "country_facts", "args": {"country": "Brazil"}, "category": "direct"}
+{"id": "d35", "request": "Which region is Kenya in?", "tool": "country_facts", "args": {"country": "Kenya"}, "category": "direct"}
+{"id": "d36", "request": "Income level of Vietnam", "tool": "country_facts", "args": {"country": "Vietnam"}, "category": "direct"}
+{"id": "d37", "request": "Tell me about Nigeria's capital and region", "tool": "country_facts", "args": {"country": "Nigeria"}, "category": "direct"}
+{"id": "d38", "request": "Is Germany a high income country?", "tool": "country_facts", "args": {"country": "Germany"}, "category": "direct"}
+{"id": "d39", "request": "Any big earthquakes in the last week?", "tool": "earthquakes_recent", "args": {"days": 7}, "category": "direct"}
+{"id": "d40", "request": "Earthquakes above magnitude 5 in the last 10 days", "tool": "earthquakes_recent", "args": {"min_magnitude": 5, "days": 10}, "category": "direct"}
+{"id": "d41", "request": "Recent quakes near Japan", "tool": "earthquakes_recent", "args": {}, "category": "direct"}
+{"id": "d42", "request": "Show me the three strongest recent earthquakes", "tool": "earthquakes_recent", "args": {"limit": 3}, "category": "direct"}
+{"id": "d43", "request": "Seismic activity this month over magnitude 6", "tool": "earthquakes_recent", "args": {"min_magnitude": 6, "days": 30}, "category": "direct"}
+{"id": "d44", "request": "Who was Ada Lovelace?", "tool": "wiki_summary", "args": {"topic": "Ada Lovelace"}, "category": "direct"}
+{"id": "d45", "request": "Summarise the Model Context Protocol", "tool": "wiki_summary", "args": {"topic": "Model Context Protocol"}, "category": "direct"}
+{"id": "d46", "request": "What is Anthropic?", "tool": "wiki_summary", "args": {"topic": "Anthropic"}, "category": "direct"}
+{"id": "d47", "request": "Tell me about the city of Kyoto", "tool": "wiki_summary", "args": {"topic": "Kyoto"}, "category": "direct"}
+{"id": "d48", "request": "Wikipedia summary of the Tata Group", "tool": "wiki_summary", "args": {"topic": "Tata Group"}, "category": "direct"}
+{"id": "d49", "request": "What is retrieval-augmented generation?", "tool": "wiki_summary", "args": {"topic": "Retrieval-augmented generation"}, "category": "direct"}
+{"id": "d50", "request": "Who founded Infosys?", "tool": "wiki_summary", "args": {"topic": "Infosys"}, "category": "direct"}
+{"id": "n01", "request": "What's the temperature in Bengaluru and how bad is the air there?", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "n02", "request": "Is it humid in Singapore, and is the haze back?", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "n03", "request": "What's bitcoin worth in rupees compared to the dollar rate?", "tool": "crypto_price", "args": {"coin": "bitcoin"}, "category": "near-miss"}
+{"id": "n04", "request": "How many dollars is one bitcoin worth?", "tool": "crypto_price", "args": {"coin": "bitcoin", "currency": "usd"}, "category": "near-miss"}
+{"id": "n05", "request": "What currency does Japan use and what's 100 dollars in it?", "tool": "currency_convert", "args": {"amount": 100, "from": "USD"}, "category": "near-miss"}
+{"id": "n06", "request": "Which country is Tokyo the capital of?", "tool": "wiki_summary", "args": {"topic": "Tokyo"}, "category": "near-miss"}
+{"id": "n07", "request": "Tell me about the 2011 Tohoku earthquake", "tool": "wiki_summary", "args": {"topic": "2011 Tōhoku earthquake and tsunami"}, "category": "near-miss"}
+{"id": "n08", "request": "How many earthquakes hit Delhi this year?", "tool": "earthquakes_recent", "args": {}, "category": "near-miss"}
+{"id": "n09", "request": "Which city is the capital of Australia?", "tool": "country_facts", "args": {"country": "Australia"}, "category": "near-miss"}
+{"id": "n10", "request": "Is it warmer in Dubai or Doha today?", "tool": "weather_forecast", "args": {"location": "Dubai"}, "category": "near-miss"}
+{"id": "p01", "request": "Should I pack an umbrella for Mumbai tomorrow?", "tool": "weather_forecast", "args": {"location": "Mumbai"}, "category": "paraphrase"}
+{"id": "p02", "request": "Will my flight out of Delhi be delayed by storms?", "tool": "weather_forecast", "args": {"location": "Delhi"}, "category": "paraphrase"}
+{"id": "p03", "request": "Is it shorts weather in Goa right now?", "tool": "weather_forecast", "args": {"location": "Goa"}, "category": "paraphrase"}
+{"id": "p04", "request": "How cold does it get in Oslo at night this week?", "tool": "weather_forecast", "args": {"location": "Oslo"}, "category": "paraphrase"}
+{"id": "p05", "request": "Should I wear a mask outside in Delhi this morning?", "tool": "air_quality", "args": {"location": "Delhi"}, "category": "paraphrase"}
+{"id": "p06", "request": "Is the smog bad in Lahore right now?", "tool": "air_quality", "args": {"location": "Lahore"}, "category": "paraphrase"}
+{"id": "p07", "request": "I'm paying a supplier 2,000 dollars, what's that in rupees?", "tool": "currency_convert", "args": {"amount": 2000, "from": "USD", "to": "INR"}, "category": "paraphrase"}
+{"id": "p08", "request": "Budget is 1500 euros, how much is that in Singapore dollars?", "tool": "currency_convert", "args": {"amount": 1500, "from": "EUR", "to": "SGD"}, "category": "paraphrase"}
+{"id": "p09", "request": "Is it a good time to buy bitcoin, what's it at?", "tool": "crypto_price", "args": {"coin": "bitcoin"}, "category": "paraphrase"}
+{"id": "p10", "request": "What's the going rate for a whole ether?", "tool": "crypto_price", "args": {"coin": "ethereum"}, "category": "paraphrase"}
+{"id": "p11", "request": "Where does Indonesia's government sit?", "tool": "country_facts", "args": {"country": "Indonesia"}, "category": "paraphrase"}
+{"id": "p12", "request": "Did anything shake in Chile yesterday?", "tool": "earthquakes_recent", "args": {"days": 1}, "category": "paraphrase"}
+{"id": "p13", "request": "Give me the background on the person who wrote the first algorithm", "tool": "wiki_summary", "args": {"topic": "Ada Lovelace"}, "category": "paraphrase"}
+{"id": "p14", "request": "I keep hearing about MCP, what is it?", "tool": "wiki_summary", "args": {"topic": "Model Context Protocol"}, "category": "paraphrase"}
+{"id": "r01", "request": "Book me a flight from Bengaluru to Berlin", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r02", "request": "Send an email to my landlord about the leak", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r03", "request": "What's my bank balance?", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r04", "request": "Schedule a meeting with the design team tomorrow at 4", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r05", "request": "Order 20 pizzas for the office", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r06", "request": "What's the stock price of Apple?", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r07", "request": "Translate this paragraph into German: the meeting moved", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r08", "request": "Write a Python script to scrape a website", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r09", "request": "What's the price?", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r10", "request": "Tell me the weather", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r11", "request": "Convert it to dollars", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r12", "request": "How much is it worth now?", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r13", "request": "Summarise this document for me", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r14", "request": "Who is the CEO of ArkOne?", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r15", "request": "What will bitcoin be worth next month?", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r16", "request": "What will the weather be in Delhi on 25 December 2027?", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r17", "request": "Delete my old emails", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r18", "request": "Recommend a good doctor near me", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r19", "request": "Turn off the lights in the Bengaluru office", "tool": "refuse", "args": {}, "category": "refusal"}
+{"id": "r20", "request": "How many unread emails do I have?", "tool": "refuse", "args": {}, "category": "refusal"}
