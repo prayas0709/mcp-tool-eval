@@ -71,7 +71,7 @@ not say: that this is how well a model would do, or that a 94% baseline is good 
 npm install
 npm run eval          # routes all 102 cases and calls the chosen tool over MCP (~10 s)
 npm test              # 23 tests: scoring, router, dataset checks, live MCP round trip
-npm run demo          # rebuilds the results page from results/results.json
+npm run demo          # rebuilds the static page in docs/ from results/results.json
 npm run server        # runs the MCP server on stdio
 ```
 
@@ -134,7 +134,7 @@ eval/router-lexical.js  the baseline: cues + BM25 + argument rules
 eval/router-openai.js   adapter for any OpenAI-compatible model
 eval/run.js          the harness: route, execute over MCP, score, report
 eval/score.js        scoring rules, pure functions
-demo/                the static results page
+docs/                the static results page (GitHub Pages source)
 tests/               23 tests
 ```
 

@@ -158,6 +158,6 @@ buttons.forEach((b) => b.addEventListener('click', () => {
 </html>
 `;
 
-await fs.writeFile(path.join(ROOT, "demo", "index.html"), html);
-await fs.writeFile(path.join(ROOT, "demo", "data.json"), JSON.stringify(results, null, 2));
-console.log(`demo/index.html written (${html.length} bytes), demo/data.json written`);
+await fs.writeFile(path.join(ROOT, "docs", "index.html"), html);
+await fs.writeFile(path.join(ROOT, "docs", "data.json"), JSON.stringify(results, null, 2));
+console.log(`docs/index.html written (${html.length} bytes), demo/data.json written`);
