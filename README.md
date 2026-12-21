@@ -36,7 +36,7 @@ Run on 2026-12-21 (Node 22.23.5), lexical baseline, all 102 cases, every tool ca
 | arguments correct | 97.4% of correct selections |
 | call succeeded | 100% of correct selection + args |
 | refusals | 22 / 22 correct, 0 missed |
-| latency | p50 75 ms, p95 1342 ms (includes the public API call) |
+| latency | p50 43 ms, p95 1439 ms (includes the public API call) |
 
 By category:
 
